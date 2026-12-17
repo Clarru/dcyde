@@ -2,11 +2,12 @@ import type { QuadrantKey } from '../../types';
 
 // Each symbol changes the same circular form to distinguish the four decisions.
 export function PrioritySymbol({ area }: { area: QuadrantKey }) {
+  // The rotated outer ellipses reach almost 21 units from the center, including their stroke.
   return (
     <svg
       className="symbol"
       data-area={area}
-      viewBox="-20 -20 40 40"
+      viewBox={area === 'delegate' ? '-22 -22 44 44' : '-20 -20 40 40'}
       fill="none"
       stroke="currentColor"
       strokeWidth="1.5"

@@ -68,7 +68,20 @@ body {
     box-shadow:0 4px 18px #0d393807;
     & h3 {display:flex;align-items:center;gap:10px;font-size:27px;line-height:28px}
     & h3+p {font-size:13px;line-height:20px;color:var(--secondary)}
-    & .priority-count {background:color-mix(in srgb,var(--priority) 8%,white);color:color-mix(in srgb,var(--priority) 75%,#182120)}
+    & .priority-count {
+      display:grid;
+      place-items:center;
+      flex:none;
+      width:28px;
+      height:28px;
+      border-radius:50%;
+      background:color-mix(in srgb,var(--priority) 8%,white);
+      color:color-mix(in srgb,var(--priority) 75%,#182120);
+      font-weight:600;
+      font-variant-numeric:tabular-nums;
+      line-height:1;
+      letter-spacing:0;
+    }
     &>button {background:transparent;color:var(--secondary);border-color:var(--edge)}
     &>button:hover {background:#f4f7f6;color:var(--ink)}
     &[data-dragging=true] {border-color:var(--priority);transform:scale(1.01)}

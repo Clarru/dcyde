@@ -320,12 +320,13 @@ export const Quadrant: React.FC<QuadrantProps> = ({
           <p>{config.subtitle}</p>
         </div>
         <div className="flex items-center gap-3 ml-4">
-          <div className="flex items-center gap-2">
-            <span className="priority-count text-sm font-semibold px-2 py-1 rounded-full">
-              {tasks.length}
-            </span>
-          </div>
-          
+          <span
+            className="priority-count"
+            style={{ fontSize: Math.min(14, 36 / String(tasks.length).length) }}
+            title={String(tasks.length)}
+          >
+            {tasks.length}
+          </span>
           <QuadrantMenu area={quadrantKey} onBulkTasksMoved={onBulkTasksMoved} />
         </div>
       </div>
