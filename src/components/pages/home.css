@@ -45,9 +45,7 @@
 .intro p {font-size:20px;line-height:1.55;max-width:415px;text-wrap:balance;margin:26px 0 32px;color:var(--secondary)}
 .home-actions {gap:26px;flex-wrap:wrap}
 .priorities {
-  margin:0;
-  display:grid;
-  grid-template-columns:1fr 1fr;
+  --axis:44px;
   position:relative;
   isolation:isolate;
 }
@@ -63,16 +61,18 @@
 .priorities::after {
   content:'';
   position:absolute;
-  inset:0;
+  inset:var(--axis) 0 0 var(--axis);
   pointer-events:none;
   background:
     linear-gradient(90deg,transparent,#0d39384d 50%,transparent) center/100% 1px no-repeat,
     linear-gradient(transparent,#0d39384d 50%,transparent) center/1px 100% no-repeat;
 }
-.priorities>div {display:grid;align-content:center;justify-items:center;min-height:222px;gap:9px}
-.priorities dt {font:400 29px/1.1 var(--face);text-align:center;letter-spacing:-.02em}
-.priorities .symbol {width:72px;height:72px;margin:0 auto 20px;stroke-width:1.15}
-.priorities dd {font-size:14px;color:var(--secondary);text-align:center}
+.priorities table {width:100%;table-layout:fixed;text-align:center}
+.priorities th {font-size:16px;line-height:1.2;font-weight:500;color:var(--secondary)}
+.priorities thead td {width:var(--axis);height:var(--axis)}
+.priorities th span {display:block;margin:auto;writing-mode:vertical-rl;transform:rotate(180deg)}
+.priorities tbody td {height:200px;font:400 29px/1.1 var(--face);letter-spacing:-.02em}
+.priorities .symbol {width:72px;height:72px;margin:0 auto 18px;stroke-width:1.15}
 .library {padding-block:80px}
 .library .library-title h1 {font-size:60px;line-height:1.1;letter-spacing:-.035em}
 .library-table {margin-top:60px}
@@ -99,9 +99,8 @@
   .home {width:92%}
   .welcome {gap:3%}
   .intro p {font-size:18px}
-  .priorities dt {font-size:25px}
-  .priorities dd {font-size:13px}
-  .priorities>div {min-height:194px}
+  .priorities th {font-size:15px}
+  .priorities tbody td {height:172px;font-size:25px}
   .library-columns,.library-open {grid-template-columns: minmax(185px,2fr) repeat(4,1fr) 30px}
 }
 @media (max-width:850px) {
@@ -115,11 +114,10 @@
   .home-actions {justify-content:center;gap:16px}
   .home .create {font-size:14px;min-height:44px;padding-inline:16px;gap:6px}
   .home-link {font-size:14px}
-  .priorities {width:min(100%,520px)}
+  .priorities {--axis:34px;width:min(100%,520px)}
   .priorities .symbol {width:46px;height:46px;margin:0 auto 12px}
-  .priorities>div {min-height:158px;gap:6px}
-  .priorities dt {font-size:23px}
-  .priorities dd {max-width:132px;font-size:12px;text-wrap:balance}
+  .priorities th {font-size:14px}
+  .priorities tbody td {height:140px;font-size:23px}
   .library {padding-block:34px}
   .library .library-title h1 {font-size:clamp(30px,7vw,46px)}
   .library-table {margin-top:32px}

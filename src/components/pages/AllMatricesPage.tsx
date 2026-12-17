@@ -14,19 +14,37 @@ type HomeProps = {
   onWelcomeChange: (welcome: boolean) => void;
 };
 
+const decisionRows = [
+  { importance: 'Important', areas: ['doFirst', 'schedule'] },
+  { importance: 'Not important', areas: ['delegate', 'eliminate'] },
+] as const;
+
 function Priorities() {
   return (
-    <dl className="priorities" aria-label="The four priorities">
-      {quadrants.map((area) => (
-        <div key={area} data-area={area}>
-          <dt>
-            <PrioritySymbol area={area} />
-            {QUADRANT_CONFIG[area].title}
-          </dt>
-          <dd>{QUADRANT_CONFIG[area].description}</dd>
-        </div>
-      ))}
-    </dl>
+    <div className="priorities">
+      <table aria-label="Eisenhower decision matrix">
+        <thead>
+          <tr>
+            <td />
+            <th scope="col">Urgent</th>
+            <th scope="col">Not urgent</th>
+          </tr>
+        </thead>
+        <tbody>
+          {decisionRows.map(({ importance, areas }) => (
+            <tr key={importance}>
+              <th scope="row"><span>{importance}</span></th>
+              {areas.map((area) => (
+                <td key={area}>
+                  <PrioritySymbol area={area} />
+                  {QUADRANT_CONFIG[area].title}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
