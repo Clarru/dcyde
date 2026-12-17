@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Edit2, Trash2, Copy, ExternalLink, ChevronRight, Plus } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 
 interface MenuOption {
   label?: string;

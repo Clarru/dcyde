@@ -1,23 +1,21 @@
 import React, { useState } from 'react';
 import { Copy, Check } from 'lucide-react';
 import { useTaskStore } from '../../store/useTaskStore';
-import { QUADRANT_CONFIG } from '../../utils/constants';
+import { QUADRANT_CONFIG, quadrants } from '../../utils/constants';
 import { QuadrantKey } from '../../types';
 
 export const TaskList: React.FC = () => {
   const tasks = useTaskStore();
   const [copied, setCopied] = useState(false);
 
-  const quadrantOrder: QuadrantKey[] = ['doFirst', 'schedule', 'delegate', 'eliminate'];
-
   const getQuadrantDisplayName = (key: QuadrantKey): string => {
-    return QUADRANT_CONFIG[key].title;
+    return QUADRANT_CONFIG[key].title.toUpperCase();
   };
 
   const generatePlainText = (): string => {
     let text = '';
     
-    quadrantOrder.forEach((quadrantKey) => {
+    quadrants.forEach((quadrantKey) => {
       const quadrantTasks = tasks[quadrantKey];
       
       if (quadrantTasks.length > 0) {
@@ -65,7 +63,7 @@ export const TaskList: React.FC = () => {
     }
   };
 
-  const hasAnyTasks = quadrantOrder.some(key => tasks[key].length > 0);
+  const hasAnyTasks = quadrants.some(key => tasks[key].length > 0);
 
   return (
     <div className="space-y-4">
@@ -94,7 +92,7 @@ export const TaskList: React.FC = () => {
       </div>
       
       <div className="space-y-3 text-xs">
-        {quadrantOrder.map((quadrantKey) => {
+        {quadrants.map((quadrantKey) => {
           const quadrantTasks = tasks[quadrantKey];
           
           if (quadrantTasks.length === 0) return null;

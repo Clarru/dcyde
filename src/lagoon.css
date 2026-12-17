@@ -1,0 +1,97 @@
+@font-face {font-family: Geist; src: url('./fonts/Geist-Variable.woff2'); font-weight:100 900; font-display:swap}
+@font-face {font-family: GeistSerif; src: url('./fonts/GeistSerifVF.woff2'); font-display:swap}
+
+/* Rotate the Lagoon hue for each priority, then tune the lightness for white. */
+:root {
+  --lagoon-h: 176deg;
+  --first: hsl(calc(var(--lagoon-h) - 168deg) 64% 49%);
+  --schedule: hsl(var(--lagoon-h) 88% 28%);
+  --delegate: hsl(calc(var(--lagoon-h) - 135deg) 90% 36%);
+  --eliminate: hsl(calc(var(--lagoon-h) + 128deg) 24% 45%);
+}
+[data-area="doFirst"] {--priority:var(--first)}
+[data-area="schedule"] {--priority:var(--schedule)}
+[data-area="delegate"] {--priority:var(--delegate)}
+[data-area="eliminate"] {--priority:var(--eliminate)}
+.symbol {color:var(--priority)}
+
+body {
+  --field:radial-gradient(ellipse 75% 50% at 91% 100%,#bdebe2,transparent),
+          radial-gradient(ellipse 53% 55% at 48% 100%,#f6f3df,transparent),#f6f9f8;
+  --ink:#0d3938;
+  --secondary:#566562;
+  --accent:var(--ink);
+  --muted:#5e6f6b;
+  --edge:#102e2a1c;
+  --focus:#008879;
+  --mist:42%;
+  --card-edge:#16343121;
+  --pale:#f4f6f5;
+  --face:GeistSerif, Georgia, serif;
+
+  color:var(--ink);
+  font-family:Geist, sans-serif;
+  letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;
+  caret-color:var(--accent);
+  scrollbar-color:#91b6a8 transparent;
+  & ::selection {background:#a2e2c7;color:var(--ink)}
+  & :is(button,input,textarea,select) {letter-spacing:inherit}
+  & :focus-visible {outline:2px solid var(--focus);outline-offset:2px}
+  & :is(input,textarea,select):focus {--tw-ring-color:#00a29740;border-color:var(--focus)}
+  & :is(input,textarea)::placeholder {color:var(--muted)}
+  & :is(.text-gray-900,.text-gray-800,.text-gray-700) {color:var(--ink)}
+  & :is(.text-gray-600,.text-gray-500,.text-gray-400) {color:var(--secondary)}
+  & :is(.text-blue-500,.text-blue-600,.text-blue-700,.text-indigo-600,.text-green-600) {color:var(--accent)}
+  & :is(.border-gray-100,.border-gray-200,.border-gray-300,.border-gray-200\/60) {border-color:var(--edge)}
+  & :is(.bg-gray-50,.bg-blue-50,.bg-blue-100,.bg-gray-100) {background-color:var(--pale)}
+  & :is(.bg-blue-600,.bg-blue-500) {background-color:var(--accent)}
+  & button:is(.bg-blue-600,.bg-blue-500):enabled:hover {background:#00645e}
+  & button:is(.bg-gray-50,.bg-gray-100,.bg-white,.hover\:bg-gray-100,.hover\:bg-gray-50):hover {
+    color:var(--ink);background-color:#c3ead3a6;
+  }
+  & :is(.hover\:text-blue-600,.hover\:text-blue-700):hover {color:var(--accent)}
+  & .matrix-layout {background:var(--field)}
+  & :is(h1,h2,.quadrant h3) {font-family:var(--face);font-weight:400;letter-spacing:-.02em}
+  & header h1 {font-size:32px;line-height:32px}
+  & header .group:hover h1 {color:var(--accent)}
+  & .sidebar-container>div:not(.select-none) {background:transparent}
+  & .sidebar-container .border-dashed {border-color:#0d393832}
+  & .sidebar-container form input {background:white;border-radius:12px}
+  & .sidebar-container form input:focus-visible {outline:none;box-shadow:0 0 0 3px #00887922}
+  & .sidebar-container form .pointer-events-none {border-radius:inherit;background:transparent}
+  & .sidebar-container form button:disabled {background:#f1f3f3;color:#64706e;opacity:1}
+  & .sidebar-container h4 {color:var(--accent);letter-spacing:.035em}
+  & [data-task-id] {
+    background:white;border-color:var(--card-edge);border-radius:10px;box-shadow:0 1px 3px #0d393808;
+    color:var(--ink);letter-spacing:-.012em;
+  }
+  & [data-task-id]:hover {border-color:var(--focus);box-shadow:0 4px 12px #0d393812}
+  & [data-task-id] .text-gray-400 {color:#74837f}
+  & .opacity-60[data-task-id] {opacity:.78}
+  & .bg-blue-500.rounded-full {background-color:#6d8584}
+  & .bg-gray-500.rounded-full {background-color:#acb5b3}
+  & .bg-yellow-500.rounded-full {background-color:#9c803a}
+  & .bg-purple-500.rounded-full {background-color:#84768a}
+  & .bg-green-500.rounded-full {background-color:#418675}
+  & .bg-red-500.rounded-full {background-color:#ba4c42}
+
+  & .sidebar-container h3 {font:400 18px/20px var(--face);letter-spacing:-.02em}
+  & .sidebar-container .border-dashed h3 {font:550 14px/24px Geist,sans-serif}
+  & .sidebar-container form button, & header button:is(.bg-blue-600,.bg-white) {border-radius:22px}
+  & header button.bg-white {background:transparent;border-color:var(--card-edge)}
+  & .wordmark {display:flex;align-items:center;gap:8px;font:400 35px/32px var(--face);letter-spacing:-.04em}
+  & .wordmark svg {width:27px;height:27px}
+  & .quadrant {
+    background:white;
+    border-color:#173a330e;
+    box-shadow:0 4px 18px #0d393807;
+    & h3 {display:flex;align-items:center;gap:10px;font-size:27px;line-height:28px}
+    & h3+p {font-size:13px;line-height:20px;color:var(--secondary)}
+    & .priority-count {background:color-mix(in srgb,var(--priority) 8%,white);color:color-mix(in srgb,var(--priority) 75%,#182120)}
+    &>button {background:transparent;color:var(--secondary);border-color:var(--edge)}
+    &>button:hover {background:#f4f7f6;color:var(--ink)}
+    &[data-dragging=true] {border-color:var(--priority);transform:scale(1.01)}
+  }
+}
+.symbol {width:27px;height:27px;flex-shrink:0}

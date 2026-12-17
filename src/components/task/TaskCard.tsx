@@ -95,7 +95,7 @@ const TaskCard: React.FC<TaskCardProps> = memo(({
       }
     }
     closeContextMenu();
-  }, [task.id, quadrant, getCurrentMatrix, moveTaskToMatrix, onTaskMoved, getMatrixSummaries, closeContextMenu]);
+  }, [task.id, task.title, quadrant, getCurrentMatrix, moveTaskToMatrix, onTaskMoved, getMatrixSummaries, closeContextMenu]);
 
   const handleCreateNewMatrixAndMove = useCallback(() => {
     const matrixName = prompt('Enter name for new matrix:');
@@ -259,7 +259,7 @@ const TaskCard: React.FC<TaskCardProps> = memo(({
                 {task.title}
               </span>
               {task.notes && task.notes.trim() && (
-                <FileText className="w-3 h-3 text-gray-400 flex-shrink-0" title="Has notes" />
+                <FileText className="w-3 h-3 text-gray-400 flex-shrink-0" aria-label="Has notes" />
               )}
             </div>
           )}

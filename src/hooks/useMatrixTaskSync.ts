@@ -3,7 +3,6 @@ import { useTaskStore } from '../store/useTaskStore';
 import { useMatrixStore } from '../store/useMatrixStore';
 
 export const useMatrixTaskSync = (matrixId: string | null) => {
-  const taskStore = useTaskStore();
   const { getCurrentMatrix, updateMatrixTasks } = useMatrixStore();
 
   // Sync matrix tasks to global task store when matrix changes

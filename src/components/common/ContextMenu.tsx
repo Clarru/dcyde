@@ -1,5 +1,4 @@
 import React, { useEffect, useRef } from 'react';
-import { ArrowRight, Edit2, Trash2, Copy, ExternalLink } from 'lucide-react';
 
 interface ContextMenuProps {
   x: number;

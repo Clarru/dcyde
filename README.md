@@ -57,20 +57,20 @@ npm run dev
 
 ### Creating Your First Matrix
 
-1. Click "New Matrix" on the home page
+1. Click **Create a matrix** on the welcome screen or **New matrix** in the library. You can also choose **Try a sample** on first use to save an editable launch plan in your browser.
 2. Give your matrix a name (e.g., "Work Tasks", "Personal Goals")
 3. Start adding tasks to the appropriate quadrants
 
 ### The Four Quadrants
 
-- **🔴 Do First** (Urgent & Important): Critical tasks requiring immediate attention
-- **🔵 Schedule** (Important, Not Urgent): Important tasks to plan and schedule
-- **🟡 Delegate** (Urgent, Not Important): Tasks that can be delegated to others
-- **⚫ Eliminate** (Neither Urgent nor Important): Tasks to minimize or eliminate
+- **Do First** (Urgent & Important): Critical tasks requiring immediate attention
+- **Schedule** (Important, Not Urgent): Important tasks to plan and schedule
+- **Delegate** (Urgent, Not Important): Tasks that can be delegated to others
+- **Eliminate** (Neither Urgent nor Important): Tasks to minimize or eliminate
 
 ### Managing Tasks
 
-- **Add Tasks**: Click the "+" button in any quadrant
+- **Add Tasks**: Enter a task in the sidebar, then drag it from Unassigned Tasks to a quadrant
 - **Edit Tasks**: Right-click on any task and select "Edit Task"
 - **Move Tasks**: Drag and drop between quadrants or use the context menu
 - **Cross-Matrix Movement**: Right-click → "Move to Matrix" to move tasks between matrices
@@ -78,7 +78,8 @@ npm run dev
 
 ### Navigation
 
-- **Home**: `/` - View all your matrices
+- **Home**: `/` - View your saved matrices or get started on the welcome screen
+- **How it works**: `/?welcome=1` - Revisit the welcome screen
 - **Matrix View**: `/matrix-name` - Each matrix gets its own URL
 - **Browser Navigation**: Use back/forward buttons to navigate between matrices
 

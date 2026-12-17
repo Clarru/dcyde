@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { Task, TaskState, TaskStatus } from '../types';
+import { Task, TaskState } from '../types';
 
 interface TaskStore extends TaskState {
   addTask: (title: string) => void;

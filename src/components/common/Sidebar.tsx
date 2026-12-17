@@ -37,8 +37,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onNavigateToAll
 }) => {
   const {
-    topHeight,
-    bottomHeight,
     isDragging,
     dividerProps,
     topSectionProps,
@@ -61,10 +59,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
               className="transition-opacity duration-200 hover:opacity-75"
               title="Go to all matrices"
             >
-              <Logo className="h-8 w-auto text-gray-900" />
+              <Logo />
             </button>
           ) : (
-            <Logo className="h-8 w-auto text-gray-900" />
+            <Logo />
           )}
         </div>
       </div>

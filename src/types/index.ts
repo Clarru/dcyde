@@ -23,11 +23,7 @@ export type QuadrantKey = keyof Omit<TaskState, 'unassigned'>;
 export interface QuadrantConfig {
   title: string;
   subtitle: string;
-  bgColor: string;
-  borderColor: string;
-  hoverBg: string;
-  dragOverBg: string;
-  emptyIcon: string;
+  description: string;
   emptyText: string;
 }
 

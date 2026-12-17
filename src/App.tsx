@@ -1,110 +1,77 @@
-import React, { useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, useNavigate, useParams } from 'react-router-dom';
+import { useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { AllMatricesPage } from './components/pages/AllMatricesPage';
 import { MatrixPage } from './components/pages/MatrixPage';
 import { useMatrixStore } from './store/useMatrixStore';
 import { useTaskStore } from './store/useTaskStore';
-import { generateSlug, findMatrixBySlug } from './utils/urlUtils';
+import { findMatrixBySlug, matrixPath } from './utils/urlUtils';
 
-function App() {
+export default function App() {
   return (
-    <Router>
+    <BrowserRouter>
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/:matrixSlug" element={<MatrixPageWrapper />} />
       </Routes>
-    </Router>
+    </BrowserRouter>
   );
 }
 
-function HomePage() {
+function useOpenMatrix() {
   const navigate = useNavigate();
-  const { matrices, migrateFromTaskStore } = useMatrixStore();
-  const taskStore = useTaskStore();
-
-  const handleNavigateToMatrix = (matrixId: string) => {
-    const matrix = matrices.find(m => m.id === matrixId);
-    if (matrix) {
-      const slug = generateSlug(matrix.name);
-      navigate(`/${slug}`);
-    }
+  return (id: string, replace = false) => {
+    // Creation and renaming can happen in the same event as navigation.
+    navigate(matrixPath(useMatrixStore.getState().matrices, id), { replace });
   };
+}
 
-  // Migration: Only migrate if no matrices exist AND there are tasks AND this is the initial load
+function HomePage() {
+  const open = useOpenMatrix();
+  const [params, setParams] = useSearchParams();
+  const navigate = useNavigate();
+
   useEffect(() => {
-    // Only run migration on initial load when there are no matrices but tasks exist
-    if (matrices.length === 0) {
-      const hasExistingTasks = 
-        taskStore.unassigned.length > 0 ||
-        taskStore.doFirst.length > 0 ||
-        taskStore.schedule.length > 0 ||
-        taskStore.delegate.length > 0 ||
-        taskStore.eliminate.length > 0;
-
-      // Only migrate if there are actually tasks to migrate
-      // This prevents creating empty "Migrated Matrix" when user deletes all matrices
-      if (hasExistingTasks) {
-        console.log('Migrating existing tasks to new matrix...');
-        const migratedMatrixId = migrateFromTaskStore({
-          unassigned: taskStore.unassigned,
-          doFirst: taskStore.doFirst,
-          schedule: taskStore.schedule,
-          delegate: taskStore.delegate,
-          eliminate: taskStore.eliminate
-        });
-        
-        // Navigate to the migrated matrix
-        handleNavigateToMatrix(migratedMatrixId);
-      }
-    }
-  }, []); // Empty dependency array - only run on mount
+    const store = useMatrixStore.getState();
+    if (store.matrices.length) return;
+    const { unassigned, doFirst, schedule, delegate, eliminate } = useTaskStore.getState();
+    const id = store.migrateFromTaskStore({ unassigned, doFirst, schedule, delegate, eliminate });
+    if (id) navigate(matrixPath(useMatrixStore.getState().matrices, id), { replace: true });
+  }, [navigate]);
 
   return (
-    <AllMatricesPage 
-      onNavigateToMatrix={handleNavigateToMatrix}
+    <AllMatricesPage
+      welcome={params.has('welcome')}
+      onWelcomeChange={show => setParams(show ? { welcome: '1' } : {})}
+      open={open}
     />
   );
 }
 
 function MatrixPageWrapper() {
-  const { matrixSlug } = useParams<{ matrixSlug: string }>();
+  const { matrixSlug } = useParams();
+  const [params] = useSearchParams();
   const navigate = useNavigate();
-  const { matrices, setCurrentMatrix } = useMatrixStore();
-  
-  // Find matrix by slug
-  const matrix = findMatrixBySlug(matrices, matrixSlug || '');
+  const open = useOpenMatrix();
+  // Resolve on navigation. A rename updates the store before replacing the old URL.
+  const matrix = findMatrixBySlug(useMatrixStore.getState().matrices, matrixSlug || '', params.get('id'));
 
-  // Move useEffect to top level and add conditional logic inside
+  // The board keeps its desktop layout on phones, with pinch zoom available.
   useEffect(() => {
-    if (!matrix) {
-      navigate('/');
-    }
-  }, [matrix, navigate]);
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="viewport"]');
+    if (!meta) return;
+    const previous = meta.content;
+    meta.content = 'width=1200';
+    return () => { meta.content = previous; };
+  }, []);
 
-  const handleNavigateToAll = () => {
-    navigate('/');
-  };
-
-  const handleNavigateToMatrix = (matrixId: string) => {
-    const targetMatrix = matrices.find(m => m.id === matrixId);
-    if (targetMatrix) {
-      const slug = generateSlug(targetMatrix.name);
-      navigate(`/${slug}`);
-    }
-  };
-
-  if (!matrix) {
-    // Matrix not found, redirect to home
-    return <div>Matrix not found...</div>;
-  }
+  if (!matrix) return <Navigate to="/" replace />;
 
   return (
-    <MatrixPage 
+    <MatrixPage
+      key={matrix.id}
       matrixId={matrix.id}
-      onNavigateToAll={handleNavigateToAll}
-      onNavigateToMatrix={handleNavigateToMatrix}
+      onNavigateToAll={() => navigate('/')}
+      onNavigateToMatrix={open}
     />
   );
 }
-
-export default App;

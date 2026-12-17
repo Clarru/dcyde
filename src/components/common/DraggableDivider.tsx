@@ -15,7 +15,6 @@ export const DraggableDivider: React.FC<DraggableDividerProps> = ({
   const [isNearby, setIsNearby] = useState(false);
   const dividerRef = useRef<HTMLDivElement>(null);
   const proximityThreshold = 40; // pixels
-  const checkIntervalRef = useRef<number | null>(null);
   const lastMousePositionRef = useRef({ x: 0, y: 0 });
 
   // Debounced proximity check function

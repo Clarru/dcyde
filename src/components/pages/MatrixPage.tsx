@@ -11,14 +11,14 @@ import { useDragAndDrop } from '../../hooks/useDragAndDrop';
 import { useMatrixStore } from '../../store/useMatrixStore';
 import { useMatrixTaskSync } from '../../hooks/useMatrixTaskSync';
 import { useTaskStore } from '../../store/useTaskStore';
-import { QUADRANT_CONFIG } from '../../utils/constants';
+import { QUADRANT_CONFIG, quadrants } from '../../utils/constants';
 import { exportTasks } from '../../utils/export';
-import { QuadrantKey, Task, TaskStatus } from '../../types';
+import { Task, TaskState, TaskStatus } from '../../types';
 
 interface MatrixPageProps {
   matrixId: string;
   onNavigateToAll: () => void;
-  onNavigateToMatrix: (matrixId: string) => void;
+  onNavigateToMatrix: (matrixId: string, replace?: boolean) => void;
 }
 
 export const MatrixPage: React.FC<MatrixPageProps> = ({ matrixId, onNavigateToAll, onNavigateToMatrix }) => {
@@ -29,10 +29,10 @@ export const MatrixPage: React.FC<MatrixPageProps> = ({ matrixId, onNavigateToAl
   const [selectedTask, setSelectedTask] = useState<Task | null>(null);
   const [currentPeriod, setCurrentPeriod] = useState('December 2024');
   
-  const { getCurrentMatrix, updateMatrix, setCurrentMatrix, createMatrix, deleteMatrix } = useMatrixStore();
+  const { matrices, updateMatrix, setCurrentMatrix, createMatrix, deleteMatrix } = useMatrixStore();
   const { updateTask } = useTaskStore();
   const tasks = useTaskStore();
-  const { success, error, ToastContainer } = useToast();
+  const { success, ToastContainer } = useToast();
   
   // Set current matrix and sync tasks
   useEffect(() => {
@@ -42,14 +42,7 @@ export const MatrixPage: React.FC<MatrixPageProps> = ({ matrixId, onNavigateToAl
   // Use the sync hook to keep global task store in sync with current matrix
   useMatrixTaskSync(matrixId);
   
-  const currentMatrix = getCurrentMatrix();
-  
-  // Redirect to all matrices if matrix not found
-  useEffect(() => {
-    if (!currentMatrix) {
-      onNavigateToAll();
-    }
-  }, [currentMatrix, onNavigateToAll]);
+  const currentMatrix = matrices.find(matrix => matrix.id === matrixId);
 
   const {
     dragOverTarget,
@@ -101,12 +94,13 @@ export const MatrixPage: React.FC<MatrixPageProps> = ({ matrixId, onNavigateToAl
     });
   };
 
-  const handlePeriodChange = (period: string, value: string) => {
+  const handlePeriodChange = (_period: string, value: string) => {
     setCurrentPeriod(value);
   };
 
   const handleMatrixTitleChange = (title: string) => {
     updateMatrix(matrixId, { name: title });
+    onNavigateToMatrix(matrixId, true);
   };
 
   const handleCreateMatrix = (name: string) => {
@@ -137,7 +131,7 @@ export const MatrixPage: React.FC<MatrixPageProps> = ({ matrixId, onNavigateToAl
     success(`${count} tasks moved to ${targetMatrixName}`, `All tasks have been moved successfully.`);
   };
 
-  const handleCreateNewMatrix = (quadrant: QuadrantKey | 'unassigned') => {
+  const handleCreateNewMatrix = () => {
     setShowCreateModal(true);
   };
 
@@ -148,16 +142,9 @@ export const MatrixPage: React.FC<MatrixPageProps> = ({ matrixId, onNavigateToAl
 
   const handleStatusSave = (status: TaskStatus, notes: string, title?: string) => {
     if (selectedTask) {
-      // Find which quadrant the task is in
-      let taskQuadrant: keyof typeof tasks | null = null;
-      
-      for (const [quadrant, quadrantTasks] of Object.entries(tasks)) {
-        if (quadrantTasks.some((t: Task) => t.id === selectedTask.id)) {
-          taskQuadrant = quadrant as keyof typeof tasks;
-          break;
-        }
-      }
-      
+      const areas: (keyof TaskState)[] = ['unassigned', ...quadrants];
+      const taskQuadrant = areas.find(area => tasks[area].some(task => task.id === selectedTask.id));
+
       if (taskQuadrant) {
         const updates: Partial<Task> = { 
           status, 
@@ -182,9 +169,9 @@ export const MatrixPage: React.FC<MatrixPageProps> = ({ matrixId, onNavigateToAl
   };
 
   return (
-    <div className="flex h-screen bg-gradient-to-br from-gray-50 via-blue-50/30 to-indigo-50/20">
+    <div className="matrix-layout flex h-screen">
       {/* Enhanced Sidebar */}
-      <div className="bg-white/80 backdrop-blur-sm border-r border-gray-200/60 shadow-sm">
+      <div className="bg-white border-r border-gray-200/60 shadow-sm">
         <Sidebar
           dragOverTarget={dragOverTarget}
           onDragEnter={handleDragEnter}
@@ -204,7 +191,7 @@ export const MatrixPage: React.FC<MatrixPageProps> = ({ matrixId, onNavigateToAl
       {/* Main Content */}
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Enhanced Header with Proper Z-Index */}
-        <div className="bg-white/80 backdrop-blur-sm border-b border-gray-200/60 shadow-sm relative z-10">
+        <div className="bg-white border-b border-gray-200/60 shadow-sm relative z-10">
           <div className="px-6 py-4">
             <Header 
               showHelp={showHelp}
@@ -225,7 +212,7 @@ export const MatrixPage: React.FC<MatrixPageProps> = ({ matrixId, onNavigateToAl
         <div className="flex-1 p-6 overflow-auto">
           <div className="w-full h-full">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 h-full min-h-[600px]">
-              {(Object.keys(QUADRANT_CONFIG) as QuadrantKey[]).map((quadrantKey, index) => (
+              {quadrants.map((quadrantKey, index) => (
                 <div
                   key={quadrantKey}
                   className="animate-in fade-in slide-in-from-bottom-4 w-full"
@@ -239,7 +226,6 @@ export const MatrixPage: React.FC<MatrixPageProps> = ({ matrixId, onNavigateToAl
                     onDragEnter={handleDragEnter}
                     onDragLeave={handleDragLeave}
                     onDragOver={handleDragOver}
-                    onDrop={handleDrop}
                     onDragStart={handleDragStart}
                     onDragEnd={handleDragEnd}
                     onSetInsertionPreview={setInsertionPreview}

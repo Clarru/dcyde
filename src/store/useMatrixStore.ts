@@ -8,7 +8,7 @@ interface MatrixStore {
   currentMatrixId: string | null;
   
   migrateFromTaskStore: (taskData: TaskState) => string;
-  createMatrix: (name: string) => string;
+  createMatrix: (name: string, tasks?: TaskState) => string;
   deleteMatrix: (matrixId: string) => void;
   updateMatrix: (matrixId: string, updates: Partial<Matrix>) => void;
   setCurrentMatrix: (matrixId: string | null) => void;
@@ -52,14 +52,14 @@ export const useMatrixStore = create<MatrixStore>()(
         return matrix.id;
       },
 
-      createMatrix: (name: string) => {
+      createMatrix: (name: string, tasks?: TaskState) => {
         const now = new Date().toISOString();
         const matrix: Matrix = {
           id: `matrix_${Date.now()}`,
           name: name.trim() || 'Untitled Matrix',
           created: now,
           lastModified: now,
-          tasks: {
+          tasks: tasks ?? {
             unassigned: [],
             doFirst: [],
             schedule: [],
@@ -131,7 +131,7 @@ export const useMatrixStore = create<MatrixStore>()(
             created: matrix.created,
             lastModified: matrix.lastModified,
             taskCounts,
-            totalTasks: Object.values(taskCounts).reduce((sum, count) => sum + count, 0)
+            totalTasks: Object.values(taskCounts).reduce((sum, count) => sum + count, matrix.tasks.unassigned.length)
           };
         });
       },

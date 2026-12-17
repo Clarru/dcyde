@@ -4,6 +4,7 @@ import { Trash2 } from 'lucide-react';
 import { QuadrantKey, QuadrantConfig, TaskState, Task } from '../../types';
 import { useTaskStore } from '../../store/useTaskStore';
 import { useMatrixStore } from '../../store/useMatrixStore';
+import { PrioritySymbol } from '../common/Logo';
 import { TaskCard } from '../task/TaskCard';
 import { QuadrantMenu } from './QuadrantMenu';
 
@@ -19,7 +20,6 @@ interface QuadrantProps {
   onDragEnter: (e: React.DragEvent<HTMLDivElement>, targetQuadrant: string) => void;
   onDragLeave: (e: React.DragEvent<HTMLDivElement>) => void;
   onDragOver: (e: React.DragEvent<HTMLDivElement>) => void;
-  onDrop: (e: React.DragEvent<HTMLDivElement>, targetQuadrant: QuadrantKey) => void;
   onDragStart: (e: React.DragEvent<HTMLDivElement>, taskId: number, sourceQuadrant: keyof TaskState) => void;
   onDragEnd: (e: React.DragEvent<HTMLDivElement>) => void;
   onSetInsertionPreview: (preview: {
@@ -41,7 +41,6 @@ export const Quadrant: React.FC<QuadrantProps> = ({
   onDragEnter,
   onDragLeave,
   onDragOver,
-  onDrop,
   onDragStart,
   onDragEnd,
   onSetInsertionPreview,
@@ -54,7 +53,7 @@ export const Quadrant: React.FC<QuadrantProps> = ({
   const tasks = useTaskStore(state => state[quadrantKey]);
   const clearCompleted = useTaskStore(state => state.clearCompleted);
   const moveTask = useTaskStore(state => state.moveTask);
-  const { getCurrentMatrix, moveAllTasksToMatrix, getMatrixSummaries, createMatrix } = useMatrixStore();
+  const { getCurrentMatrix, moveAllTasksToMatrix, getMatrixSummaries } = useMatrixStore();
 
   const completedCount = tasks.filter(t => t.completed).length;
 
@@ -317,53 +316,6 @@ export const Quadrant: React.FC<QuadrantProps> = ({
     }
   };
 
-  // Get typography colors based on quadrant
-  const getTitleColor = () => {
-    switch (quadrantKey) {
-      case 'doFirst':
-        return 'text-red-700'; 
-      case 'schedule':
-        return 'text-blue-700'; 
-      case 'delegate':
-        return 'text-yellow-700'; 
-      case 'eliminate':
-        return 'text-gray-700'; 
-      default:
-        return 'text-gray-900';
-    }
-  };
-
-  const getSubtitleColor = () => {
-    switch (quadrantKey) {
-      case 'doFirst':
-        return 'text-red-600'; 
-      case 'schedule':
-        return 'text-blue-600'; 
-      case 'delegate':
-        return 'text-yellow-600'; 
-      case 'eliminate':
-        return 'text-gray-600'; 
-      default:
-        return 'text-gray-600';
-    }
-  };
-
-  // Get drag-over styles based on quadrant
-  const getDragOverStyles = () => {
-    switch (quadrantKey) {
-      case 'doFirst':
-        return 'border-red-400 bg-red-50/50 shadow-lg scale-[1.01]';
-      case 'schedule':
-        return 'border-blue-400 bg-blue-50/50 shadow-lg scale-[1.01]';
-      case 'delegate':
-        return 'border-yellow-400 bg-yellow-50/50 shadow-lg scale-[1.01]';
-      case 'eliminate':
-        return 'border-gray-400 bg-gray-50/50 shadow-lg scale-[1.01]';
-      default:
-        return 'border-blue-400 bg-blue-50/50 shadow-lg scale-[1.01]';
-    }
-  };
-
   const renderDropIndicator = () => {
     if (!insertionPreview || insertionPreview.quadrant !== quadrantKey) return null;
 
@@ -383,12 +335,9 @@ export const Quadrant: React.FC<QuadrantProps> = ({
 
   return (
     <div 
-      className={`
-        p-6 border-2 rounded-2xl h-full flex flex-col relative
-        ${config.bgColor} ${config.borderColor} border-opacity-60
-        ${dragOverTarget === quadrantKey ? getDragOverStyles() : 'hover:border-opacity-80'}
-        transition-all duration-300 shadow-sm hover:shadow-md
-      `}
+      data-area={quadrantKey}
+      data-dragging={dragOverTarget === quadrantKey}
+      className="quadrant p-6 border-2 rounded-2xl h-full flex flex-col relative transition-all duration-300"
       onDragEnter={(e) => onDragEnter(e, quadrantKey)}
       onDragLeave={onDragLeave}
       onDragOver={handleEnhancedDragOver}
@@ -397,16 +346,15 @@ export const Quadrant: React.FC<QuadrantProps> = ({
     >
       <div className="flex justify-between items-start mb-4">
         <div className="flex-1">
-          <h3 className={`font-bold text-lg mb-1 ${getTitleColor()} transition-colors duration-200`}>
+          <h3 className="mb-1">
+            <PrioritySymbol area={quadrantKey} />
             {config.title}
           </h3>
-          <p className={`text-sm ${getSubtitleColor()} transition-colors duration-200`}>
-            {config.subtitle}
-          </p>
+          <p>{config.subtitle}</p>
         </div>
         <div className="flex items-center gap-3 ml-4">
           <div className="flex items-center gap-2">
-            <span className="text-sm font-semibold text-gray-700 bg-gray-100 px-2 py-1 rounded-full">
+            <span className="priority-count text-sm font-semibold px-2 py-1 rounded-full">
               {tasks.length}
             </span>
           </div>
@@ -423,7 +371,6 @@ export const Quadrant: React.FC<QuadrantProps> = ({
       <div className="flex-1 overflow-visible">
         {tasks.length === 0 && (
           <div className="h-full flex flex-col items-center justify-center text-gray-400 py-12">
-            <span className="text-4xl mb-3 opacity-60">{config.emptyIcon}</span>
             <p className="text-sm text-center leading-relaxed max-w-48">{config.emptyText}</p>
           </div>
         )}
