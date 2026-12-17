@@ -6,7 +6,8 @@ import { Sidebar } from '../common/Sidebar';
 import { Quadrant } from '../matrix/Quadrant';
 import { CreateMatrixModal } from '../matrix/CreateMatrixModal';
 import { TaskStatusPanel } from '../task/TaskStatusPanel';
-import { useToast } from '../common/Toast';
+import { ToastContainer } from '../common/Toast';
+import { useToast } from '../../hooks/useToast';
 import { useDragAndDrop } from '../../hooks/useDragAndDrop';
 import { useMatrixStore } from '../../store/useMatrixStore';
 import { useMatrixTaskSync } from '../../hooks/useMatrixTaskSync';
@@ -32,7 +33,7 @@ export const MatrixPage: React.FC<MatrixPageProps> = ({ matrixId, onNavigateToAl
   const { matrices, updateMatrix, setCurrentMatrix, createMatrix, deleteMatrix } = useMatrixStore();
   const { updateTask } = useTaskStore();
   const tasks = useTaskStore();
-  const { success, ToastContainer } = useToast();
+  const { success, toasts, removeToast } = useToast();
   
   // Set current matrix and sync tasks
   useEffect(() => {
@@ -56,28 +57,22 @@ export const MatrixPage: React.FC<MatrixPageProps> = ({ matrixId, onNavigateToAl
     setInsertionPreview
   } = useDragAndDrop();
 
-  // Keyboard shortcuts
   useEffect(() => {
-    const handleKeyPress = (e: KeyboardEvent) => {
-      if (e.key === '?' && !e.ctrlKey && !e.metaKey) {
-        setShowHelp(!showHelp);
-        e.preventDefault();
-      }
-      if (e.key === 'Escape') {
-        setShowHelp(false);
-        setShowStatusPanel(false);
-      }
+    const handleKeyPress = (event: KeyboardEvent) => {
+      if (event.key !== '?' || event.ctrlKey || event.metaKey || event.defaultPrevented) return;
+      if (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable], dialog')) return;
+      event.preventDefault();
+      setShowHelp(true);
     };
-
     document.addEventListener('keydown', handleKeyPress);
     return () => document.removeEventListener('keydown', handleKeyPress);
-  }, [showHelp]);
+  }, []);
 
   if (!currentMatrix) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50/30 to-indigo-50/20 flex items-center justify-center">
+      <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <div className="w-16 h-16 border-4 border-[var(--ink)] border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
           <p className="text-gray-600">Loading matrix...</p>
         </div>
       </div>
@@ -124,15 +119,11 @@ export const MatrixPage: React.FC<MatrixPageProps> = ({ matrixId, onNavigateToAl
   };
 
   const handleTaskMoved = (taskTitle: string, targetMatrixName: string) => {
-    success(`Task moved to ${targetMatrixName}`, `"${taskTitle}" has been moved successfully.`);
+    success(`Moved “${taskTitle}” to ${targetMatrixName}`);
   };
 
   const handleBulkTasksMoved = (count: number, targetMatrixName: string) => {
-    success(`${count} tasks moved to ${targetMatrixName}`, `All tasks have been moved successfully.`);
-  };
-
-  const handleCreateNewMatrix = () => {
-    setShowCreateModal(true);
+    success(`Moved ${count} ${count === 1 ? 'task' : 'tasks'} to ${targetMatrixName}`);
   };
 
   const handleOpenStatusPanel = (task: Task) => {
@@ -182,7 +173,6 @@ export const MatrixPage: React.FC<MatrixPageProps> = ({ matrixId, onNavigateToAl
           onDragEnd={handleDragEnd}
           onOpenStatusPanel={handleOpenStatusPanel}
           onTaskMoved={handleTaskMoved}
-          onCreateNewMatrix={handleCreateNewMatrix}
           onBulkTasksMoved={handleBulkTasksMoved}
           onNavigateToAll={onNavigateToAll}
         />
@@ -230,7 +220,6 @@ export const MatrixPage: React.FC<MatrixPageProps> = ({ matrixId, onNavigateToAl
                     onDragEnd={handleDragEnd}
                     onSetInsertionPreview={setInsertionPreview}
                     onTaskMoved={handleTaskMoved}
-                    onCreateNewMatrix={handleCreateNewMatrix}
                     onBulkTasksMoved={handleBulkTasksMoved}
                     onOpenStatusPanel={handleOpenStatusPanel}
                   />
@@ -270,7 +259,7 @@ export const MatrixPage: React.FC<MatrixPageProps> = ({ matrixId, onNavigateToAl
           onSave={handleStatusSave}
         />
 
-        <ToastContainer />
+        <ToastContainer toasts={toasts} onClose={removeToast} />
       </div>
     </div>
   );

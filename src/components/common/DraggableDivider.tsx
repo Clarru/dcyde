@@ -117,7 +117,7 @@ export const DraggableDivider: React.FC<DraggableDividerProps> = ({
           ? 'h-3 bg-gray-200 cursor-row-resize border-t border-b border-gray-300' 
           : 'h-px bg-gray-300 cursor-default border-0'
         }
-        ${isActive ? 'bg-blue-300 shadow-md' : isVisible ? 'hover:bg-gray-300' : ''}
+        ${isActive ? 'bg-teal-200 shadow-md' : isVisible ? 'hover:bg-gray-300' : ''}
         ${className}
       `}
       onMouseDown={isVisible ? onMouseDown : undefined}
@@ -133,7 +133,7 @@ export const DraggableDivider: React.FC<DraggableDividerProps> = ({
             : 'h-0 opacity-0 scale-75'
           }
           ${isActive 
-            ? 'bg-blue-400 text-white shadow-sm' 
+            ? 'bg-teal-600 text-white shadow-sm'
             : 'bg-gray-400 text-gray-600'
           }
         `}
@@ -149,8 +149,8 @@ export const DraggableDivider: React.FC<DraggableDividerProps> = ({
       {/* Active Drag Indicator */}
       {isActive && (
         <div className="absolute inset-x-0 top-1/2 transform -translate-y-1/2 pointer-events-none">
-          <div className="h-0.5 bg-blue-500 mx-4 rounded-full shadow-sm">
-            <div className="h-full bg-blue-400 rounded-full animate-pulse" />
+          <div className="h-0.5 bg-teal-700 mx-4 rounded-full shadow-sm">
+            <div className="h-full bg-teal-600 rounded-full animate-pulse" />
           </div>
         </div>
       )}

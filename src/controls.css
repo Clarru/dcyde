@@ -1,0 +1,516 @@
+/* Form controls share the same focus treatment on the canvas and in the top layer. */
+body {
+  --field-edge: #173a3333;
+  --field-ring: 0 0 0 3px rgb(0 136 121 / 14%);
+  --danger: #ac3729;
+  --lift: 0 12px 40px rgb(13 57 56 / 12%), 0 2px 6px rgb(13 57 56 / 6%);
+  accent-color: var(--focus);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+body .field,
+.period-button {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 11px 14px;
+  min-height: 46px;
+  background: #fff;
+  border: 1px solid var(--field-edge);
+  border-radius: 12px;
+  font:
+    400 16px/22px Geist,
+    sans-serif;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  transition:
+    box-shadow 0.16s,
+    border-color 0.16s;
+}
+body .field:hover,
+.period-button:hover {
+  border-color: #7c9a95;
+}
+body .field:focus,
+.period-button[aria-expanded='true'],
+body [data-task-id]:focus-within {
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: var(--field-ring);
+}
+body .field[aria-invalid='true'] {
+  border-color: var(--danger);
+  box-shadow: none;
+}
+body .field[type='date'] {
+  color-scheme: light;
+}
+.field-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 520;
+}
+.field-label span {
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 400;
+}
+body .action,
+.close-button,
+.period-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  font-weight: 500;
+}
+body .action {
+  min-height: 42px;
+  padding: 0 18px;
+  font-size: 14px;
+  line-height: 20px;
+  background: var(--pale);
+  color: var(--ink);
+  transition: background 0.16s;
+}
+body .action:hover,
+.close-button:hover {
+  background: #e8efed;
+}
+body .action.primary {
+  background: var(--ink);
+  color: #fff;
+}
+body .action.primary:hover {
+  background: #00645e;
+}
+body .action.danger {
+  background: var(--danger);
+  color: #fff;
+}
+body .action.danger:hover {
+  background: #8c2c20;
+}
+body .action:disabled,
+body .action:disabled:hover {
+  background: #eff3f2;
+  color: #60716e;
+  cursor: not-allowed;
+}
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.close-button {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  color: var(--secondary);
+  margin-right: -5px;
+}
+.dialog {
+  color: var(--ink);
+  background: white;
+  width: min(440px, calc(100% - 32px));
+  margin: auto;
+  max-height: calc(100dvh - 40px);
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 20px;
+  padding: 0;
+  box-shadow: 0 20px 70px #0d393823;
+  overflow-wrap: anywhere;
+}
+.dialog::backdrop {
+  background: rgb(8 35 33 / 28%);
+  backdrop-filter: blur(4px);
+}
+.dialog-content {
+  padding: 28px;
+}
+.dialog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.dialog-heading h2,
+.period-form h3 {
+  font: 400 30px/1.12 var(--face);
+  letter-spacing: -0.02em;
+}
+.dialog p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--secondary);
+}
+.dialog-confirm .dialog-heading {
+  margin-bottom: 14px;
+}
+.dialog-help {
+  width: min(510px, calc(100% - 32px));
+}
+.dialog-help dl {
+  display: grid;
+  gap: 14px;
+  padding-block: 20px;
+  margin-block: 20px;
+  border-block: 1px solid var(--edge);
+}
+.dialog-help dl div,
+.dialog-help dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dialog-help dt {
+  font-size: 15px;
+  min-width: 118px;
+  font-weight: 500;
+}
+.dialog-help dd {
+  font-size: 14px;
+  color: var(--secondary);
+}
+.dialog-help .symbol {
+  width: 22px;
+  height: 22px;
+}
+.dialog-help p + p {
+  margin-top: 12px;
+}
+.dialog-help .shortcuts {
+  padding-bottom: 0;
+  border-bottom: 0;
+  margin-bottom: 0;
+}
+.shortcuts > div {
+  justify-content: space-between;
+}
+.shortcuts kbd {
+  background: var(--pale);
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  padding: 2px 7px;
+  font:
+    500 13px Geist,
+    sans-serif;
+}
+.dialog-drawer {
+  width: min(400px, 100%);
+  height: 100dvh;
+  max-height: 100dvh;
+  max-width: 100%;
+  margin: 0 0 0 auto;
+  border-radius: 0;
+}
+.dialog-drawer .dialog-content {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.dialog-drawer form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.task-fields {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.task-fields .field-label:not(:first-child),
+.period-form .field-label {
+  margin-top: 22px;
+}
+.task-fields textarea {
+  flex: 1;
+  min-height: 180px;
+  resize: none;
+  line-height: 1.55;
+}
+.status-control {
+  position: relative;
+}
+.status-control select {
+  appearance: none;
+  padding-inline: 36px 40px;
+}
+.status-control svg,
+.status-control .status-dot {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.status-control svg {
+  right: 14px;
+}
+.status-control .status-dot {
+  left: 15px;
+}
+.status-dot {
+  flex: none;
+  border-radius: 50%;
+  background: #6d8584;
+}
+.status-dot[data-status='backlog'] {
+  background: #acb5b3;
+}
+.status-dot[data-status='in-progress'] {
+  background: #9c803a;
+}
+.status-dot[data-status='in-review'] {
+  background: #84768a;
+}
+.status-dot[data-status='done'] {
+  background: #418675;
+}
+.status-dot[data-status='blocked'] {
+  background: var(--first);
+}
+.status-dot[data-status='canceled'] {
+  background: #909998;
+}
+body .sidebar-container .field {
+  min-height: 38px;
+  padding: 8px 12px;
+  font:
+    400 14px/20px Geist,
+    sans-serif;
+}
+body .sidebar-container .action,
+body .action.compact {
+  min-height: 36px;
+  padding: 0 12px;
+}
+body .field.board-title {
+  font: 400 30px/30px var(--face);
+  text-align: center;
+  min-height: 32px;
+  padding: 0 8px;
+  max-width: 340px;
+}
+body [data-task-id] input:focus {
+  outline: none;
+}
+.period-button {
+  width: auto;
+  gap: 12px;
+  padding: 10px 16px;
+  line-height: 24px;
+}
+.period-button svg {
+  color: var(--secondary);
+}
+.popover {
+  background: white;
+  border-radius: 14px;
+  box-shadow: var(--lift);
+  border: 1px solid var(--edge);
+  padding: 6px;
+  color: var(--ink);
+}
+.period-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 318px;
+  max-height: calc(100dvh - 86px);
+  overflow: auto;
+}
+.period-menu > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 9px;
+}
+.period-menu small {
+  display: block;
+  color: var(--secondary);
+  font-size: 13px;
+  font-weight: 400;
+  margin-top: 2px;
+}
+.period-menu > button:hover {
+  background: var(--pale);
+}
+.period-menu > button[aria-pressed='true'] {
+  background: #ebf6f2;
+}
+.period-menu > button svg {
+  color: var(--focus);
+}
+.period-form {
+  padding: 20px;
+}
+.period-form h3 {
+  font-size: 24px;
+}
+.period-form .field-label {
+  margin-top: 16px;
+}
+.period-form .form-actions {
+  margin-top: 20px;
+}
+.period-form [role='alert'] {
+  font-size: 13px;
+  color: var(--danger);
+  margin-top: 8px;
+}
+.popover:not(.period-menu) button {
+  border-radius: 8px;
+  padding: 9px 10px;
+  overflow-wrap: anywhere;
+}
+.popover button:disabled {
+  color: #73807e;
+  cursor: not-allowed;
+}
+.popover button:focus-visible {
+  outline-offset: -2px;
+}
+.popover button:hover:not(:disabled),
+.popover button.active {
+  background: #edf5f2;
+}
+.popover button.text-red-600:hover {
+  color: var(--danger);
+  background: #fcf1ec;
+}
+.popover hr,
+.popover > .border-t {
+  margin: 5px 8px;
+}
+@media (max-width: 480px) {
+  .dialog-content {
+    padding: 20px;
+  }
+  .dialog-heading h2 {
+    font-size: 26px;
+  }
+  .form-actions {
+    gap: 8px;
+  }
+  body .action {
+    padding-inline: 14px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dialog:not(.dialog-drawer)[open] {
+    animation: open-dialog 0.16s ease-out;
+  }
+  .dialog-drawer[open] {
+    animation: open-drawer 0.2s ease-out;
+  }
+  @keyframes open-dialog {
+    from {
+      transform: translateY(6px);
+      opacity: 0;
+    }
+  }
+  @keyframes open-drawer {
+    from {
+      transform: translateX(32px);
+      opacity: 0;
+    }
+  }
+}
+@media (forced-colors: active) {
+  body .field:focus,
+  .period-button[aria-expanded='true'],
+  body [data-task-id]:focus-within {
+    outline: 2px solid Highlight;
+  }
+}
+.action-menu {
+  position: fixed;
+  z-index: 10000;
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  width: min(236px, calc(100vw - 16px));
+}
+.action-menu button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 10px;
+  width: 100%;
+  font-size: 14px;
+  line-height: 20px;
+}
+.action-menu button > span {
+  flex: 1;
+  min-width: 0;
+}
+.action-menu button[aria-expanded='true'] {
+  background: var(--pale);
+}
+.action-menu svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+.action-menu button:disabled {
+  opacity: 0.68;
+}
+.action-menu button:disabled .symbol {
+  color: inherit;
+}
+body [data-task-id] {
+  max-width: 100%;
+}
+body [data-task-id] span[title],
+.sidebar-container li span {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+body .matrix-layout header h1 {
+  max-width: 34vw;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body .matrix-layout header h1 button {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.unassigned[data-dragging='true'] {
+  outline: 2px dashed var(--focus);
+  outline-offset: 6px;
+  border-radius: 8px;
+}
+.unassigned h3 {
+  margin: 0;
+}
+.unassigned > button {
+  background: transparent;
+}
+.toast-stack {
+  bottom: 18px;
+  max-width: min(420px, calc(100vw - 32px));
+  overflow-wrap: anywhere;
+}
+.action-menu button.text-red-600 {
+  color: var(--danger);
+}

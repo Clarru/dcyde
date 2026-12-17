@@ -16,6 +16,7 @@ export const useMatrixTaskSync = (matrixId: string | null) => {
     const state = useTaskStore.getState();
     const newState = {
       ...state,
+      lastMove: null,
       unassigned: matrix.tasks.unassigned,
       doFirst: matrix.tasks.doFirst,
       schedule: matrix.tasks.schedule,
@@ -31,7 +32,7 @@ export const useMatrixTaskSync = (matrixId: string | null) => {
       JSON.stringify(state.delegate) !== JSON.stringify(matrix.tasks.delegate) ||
       JSON.stringify(state.eliminate) !== JSON.stringify(matrix.tasks.eliminate);
 
-    if (hasChanged) {
+    if (hasChanged || state.lastMove) {
       useTaskStore.setState(newState);
     }
   }, [matrixId, getCurrentMatrix]);

@@ -129,7 +129,7 @@ export const EnhancedContextMenu: React.FC<EnhancedContextMenuProps> = ({
                       ? 'text-red-600 hover:bg-red-50' 
                       : 'text-gray-700 hover:bg-gray-50'
                   }
-                  ${activeSubmenu === index ? 'bg-blue-50 text-blue-700' : ''}
+                  ${activeSubmenu === index ? 'bg-[var(--pale)] text-[var(--ink)]' : ''}
                 `}
               >
                 {option.icon && (

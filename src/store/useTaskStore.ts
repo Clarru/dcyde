@@ -11,6 +11,7 @@ interface TaskStore extends TaskState {
   clearCompleted: (quadrant: keyof TaskState) => void;
   moveAllTasksBetweenQuadrants: (fromQuadrant: keyof TaskState, toQuadrant: keyof TaskState) => MoveAllResult;
   undoLastMoveAll: () => boolean;
+  lastMove: { from: keyof TaskState; to: keyof TaskState; ids: number[] } | null;
 }
 
 interface MoveAllResult {
@@ -19,16 +20,10 @@ interface MoveAllResult {
   error?: string;
 }
 
-// Optimized: Single global undo state instead of complex tracking
-let lastMoveAllOperation: {
-  fromQuadrant: keyof TaskState;
-  toQuadrant: keyof TaskState;
-  movedTasks: Task[];
-} | null = null;
-
 export const useTaskStore = create<TaskStore>()(
   persist(
     (set, get) => ({
+      lastMove: null,
       unassigned: [],
       doFirst: [],
       schedule: [],
@@ -122,14 +117,8 @@ export const useTaskStore = create<TaskStore>()(
           return { success: false, movedCount: 0, error: 'No tasks to move' };
         }
 
-        // Store for undo
-        lastMoveAllOperation = {
-          fromQuadrant: toQuadrant,
-          toQuadrant: fromQuadrant,
-          movedTasks: [...tasksToMove]
-        };
-
         set({
+          lastMove: { from: fromQuadrant, to: toQuadrant, ids: tasksToMove.map(task => task.id) },
           [fromQuadrant]: [],
           [toQuadrant]: [...state[toQuadrant], ...tasksToMove]
         });
@@ -138,20 +127,19 @@ export const useTaskStore = create<TaskStore>()(
       },
 
       undoLastMoveAll: (): boolean => {
-        if (!lastMoveAllOperation) return false;
-
-        const { fromQuadrant, toQuadrant, movedTasks } = lastMoveAllOperation;
         const state = get();
+        if (!state.lastMove) return false;
 
+        // Only move back tasks still in the destination, preserving subsequent edits.
+        const { from, to, ids } = state.lastMove;
+        const moved = new Set(ids);
+        const returning = state[to].filter(task => moved.has(task.id));
         set({
-          [fromQuadrant]: state[fromQuadrant].filter(task => 
-            !movedTasks.some(movedTask => movedTask.id === task.id)
-          ),
-          [toQuadrant]: [...state[toQuadrant], ...movedTasks]
+          lastMove: null,
+          [to]: state[to].filter(task => !moved.has(task.id)),
+          [from]: [...state[from], ...returning]
         });
-
-        lastMoveAllOperation = null;
-        return true;
+        return returning.length > 0;
       }
     }),
     {

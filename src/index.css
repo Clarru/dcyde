@@ -34,8 +34,8 @@
   .drag-effect-glow {
     transform: scale(1.03);
     box-shadow: 
-      0 0 0 2px rgba(59, 130, 246, 0.2),
-      0 0 15px rgba(59, 130, 246, 0.15),
+      0 0 0 2px rgba(0, 136, 121, 0.2),
+      0 0 15px rgba(0, 136, 121, 0.15),
       0 12px 24px rgba(0, 0, 0, 0.2);
     animation: pulse-glow 1.5s ease-in-out infinite;
     z-index: 998;
@@ -44,14 +44,14 @@
   @keyframes pulse-glow {
     0%, 100% {
       box-shadow: 
-        0 0 0 2px rgba(59, 130, 246, 0.2),
-        0 0 15px rgba(59, 130, 246, 0.15),
+        0 0 0 2px rgba(0, 136, 121, 0.2),
+        0 0 15px rgba(0, 136, 121, 0.15),
         0 12px 24px rgba(0, 0, 0, 0.2);
     }
     50% {
       box-shadow: 
-        0 0 0 4px rgba(59, 130, 246, 0.3),
-        0 0 25px rgba(59, 130, 246, 0.25),
+        0 0 0 4px rgba(0, 136, 121, 0.3),
+        0 0 25px rgba(0, 136, 121, 0.25),
         0 16px 32px rgba(0, 0, 0, 0.25);
     }
   }
@@ -62,7 +62,7 @@
     box-shadow: 
       0 10px 20px rgba(0, 0, 0, 0.2),
       0 4px 8px rgba(0, 0, 0, 0.1);
-    outline: 2px dotted rgba(99, 102, 241, 0.5);
+    outline: 2px dotted rgba(0, 136, 121, 0.5);
     outline-offset: 3px;
     position: relative;
     z-index: 997;
@@ -75,7 +75,7 @@
     left: -5px;
     right: -5px;
     bottom: -5px;
-    border: 2px dotted rgba(99, 102, 241, 0.3);
+    border: 2px dotted rgba(0, 136, 121, 0.3);
     border-radius: inherit;
     animation: dotted-rotate 2s linear infinite;
     pointer-events: none;
@@ -112,16 +112,16 @@
 
   .drop-indicator-line {
     background: linear-gradient(90deg, 
-      rgba(59, 130, 246, 0.9) 0%, 
-      rgba(59, 130, 246, 1) 50%, 
-      rgba(59, 130, 246, 0.9) 100%
+      rgba(0, 136, 121, 0.9) 0%,
+      rgba(0, 136, 121, 1) 50%,
+      rgba(0, 136, 121, 0.9) 100%
     );
     width: 3px;
     height: 32px;
     animation: dropIndicatorPulse 1.5s ease-in-out infinite;
     box-shadow: 
-      0 0 8px rgba(59, 130, 246, 0.4),
-      0 0 16px rgba(59, 130, 246, 0.2);
+      0 0 8px rgba(0, 136, 121, 0.4),
+      0 0 16px rgba(0, 136, 121, 0.2);
   }
 
   /* Improved Draggable Divider Styles */
@@ -156,10 +156,10 @@
 
   .divider-dragging {
     height: 12px;
-    background: linear-gradient(180deg, rgba(147, 197, 253, 0.9) 0%, rgba(59, 130, 246, 1) 50%, rgba(147, 197, 253, 0.9) 100%);
-    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
-    border-top: 1px solid rgba(59, 130, 246, 0.6);
-    border-bottom: 1px solid rgba(59, 130, 246, 0.6);
+    background: linear-gradient(180deg, rgba(181, 222, 214, 0.9) 0%, rgba(0, 136, 121, 1) 50%, rgba(181, 222, 214, 0.9) 100%);
+    box-shadow: 0 2px 8px rgba(0, 136, 121, 0.3);
+    border-top: 1px solid rgba(0, 136, 121, 0.6);
+    border-bottom: 1px solid rgba(0, 136, 121, 0.6);
   }
 
   /* Prevent text selection during drag */
@@ -184,7 +184,7 @@
     
     .drag-effect-glow {
       box-shadow: 
-        0 0 0 2px rgba(59, 130, 246, 0.2),
+        0 0 0 2px rgba(0, 136, 121, 0.2),
         0 12px 24px rgba(0, 0, 0, 0.2);
     }
     

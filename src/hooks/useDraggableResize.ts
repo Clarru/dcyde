@@ -124,7 +124,7 @@ export const useDraggableResize = ({
       className: `
         h-2 bg-gray-200 hover:bg-gray-300 cursor-row-resize transition-colors duration-150
         border-t border-b border-gray-300 relative group
-        ${isDragging ? 'bg-blue-300' : ''}
+        ${isDragging ? 'bg-teal-200' : ''}
       `
     },
     topSectionProps: {

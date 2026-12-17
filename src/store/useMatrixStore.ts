@@ -8,7 +8,7 @@ interface MatrixStore {
   currentMatrixId: string | null;
   
   migrateFromTaskStore: (taskData: TaskState) => string;
-  createMatrix: (name: string, tasks?: TaskState) => string;
+  createMatrix: (name: string, tasks?: TaskState, activate?: boolean) => string;
   deleteMatrix: (matrixId: string) => void;
   updateMatrix: (matrixId: string, updates: Partial<Matrix>) => void;
   setCurrentMatrix: (matrixId: string | null) => void;
@@ -30,7 +30,6 @@ export const useMatrixStore = create<MatrixStore>()(
         // Only migrate if there are actually tasks to migrate
         const totalTasks = Object.values(taskData).reduce((sum, tasks) => sum + tasks.length, 0);
         if (totalTasks === 0) {
-          console.log('No tasks to migrate, skipping migration');
           return '';
         }
 
@@ -48,11 +47,10 @@ export const useMatrixStore = create<MatrixStore>()(
           currentMatrixId: matrix.id
         }));
 
-        console.log(`Migrated ${totalTasks} tasks to new matrix`);
         return matrix.id;
       },
 
-      createMatrix: (name: string, tasks?: TaskState) => {
+      createMatrix: (name: string, tasks?: TaskState, activate = true) => {
         const now = new Date().toISOString();
         const matrix: Matrix = {
           id: `matrix_${Date.now()}`,
@@ -70,7 +68,7 @@ export const useMatrixStore = create<MatrixStore>()(
 
         set((state) => ({
           matrices: [...state.matrices, matrix],
-          currentMatrixId: matrix.id
+          currentMatrixId: activate ? matrix.id : state.currentMatrixId
         }));
 
         return matrix.id;
@@ -94,7 +92,6 @@ export const useMatrixStore = create<MatrixStore>()(
           currentMatrixId: state.currentMatrixId === matrixId ? null : state.currentMatrixId
         }));
 
-        console.log(`Deleted matrix: ${matrixToDelete.name}`);
       },
 
       updateMatrix: (matrixId: string, updates: Partial<Matrix>) => {
@@ -151,7 +148,7 @@ export const useMatrixStore = create<MatrixStore>()(
         const fromMatrix = state.matrices.find(m => m.id === fromMatrixId);
         const toMatrix = state.matrices.find(m => m.id === toMatrixId);
         
-        if (!fromMatrix || !toMatrix) return false;
+        if (!fromMatrix || !toMatrix || fromMatrixId === toMatrixId) return false;
         
         const task = fromMatrix.tasks[fromQuadrant].find(t => t.id === taskId);
         if (!task) return false;
@@ -185,6 +182,7 @@ export const useMatrixStore = create<MatrixStore>()(
           })
         }));
         
+        syncVisibleTasks(fromMatrixId);
         return true;
       },
 
@@ -193,7 +191,7 @@ export const useMatrixStore = create<MatrixStore>()(
         const fromMatrix = state.matrices.find(m => m.id === fromMatrixId);
         const toMatrix = state.matrices.find(m => m.id === toMatrixId);
         
-        if (!fromMatrix || !toMatrix) return 0;
+        if (!fromMatrix || !toMatrix || fromMatrixId === toMatrixId) return 0;
         
         const tasksToMove = fromMatrix.tasks[fromQuadrant];
         if (tasksToMove.length === 0) return 0;
@@ -224,6 +222,7 @@ export const useMatrixStore = create<MatrixStore>()(
           })
         }));
         
+        syncVisibleTasks(fromMatrixId);
         return tasksToMove.length;
       },
 
@@ -247,3 +246,9 @@ export const useMatrixStore = create<MatrixStore>()(
     }
   )
 );
+
+// Keep the visible board in sync before the next task edit is persisted.
+function syncVisibleTasks(sourceId: string) {
+  const active = useMatrixStore.getState().getCurrentMatrix();
+  if (active?.id === sourceId) useTaskStore.setState({ ...active.tasks, lastMove: null });
+}

@@ -88,21 +88,17 @@ export const Header: React.FC<HeaderProps> = ({
               onChange={(e) => setTempTitle(e.target.value)}
               onBlur={handleTitleSave}
               onKeyDown={handleTitleKeyPress}
-              className="text-2xl font-bold bg-transparent border-b-2 border-blue-500 focus:outline-none text-center min-w-[200px] transition-all duration-200"
+              aria-label="Matrix title"
+              className="field board-title"
               autoFocus
             />
           ) : (
-            <div 
-              className="flex items-center gap-2 group cursor-pointer transition-all duration-200 hover:scale-[1.02]" 
-              onClick={() => {
+            <h1 className="text-2xl">
+              <button title="Rename matrix" onClick={() => {
                 setTempTitle(matrixTitle);
                 setIsEditingTitle(true);
-              }}
-            >
-              <h1 className="text-2xl font-bold text-gray-900 transition-colors duration-200 group-hover:text-blue-600">
-                {matrixTitle}
-              </h1>
-            </div>
+              }}>{matrixTitle}</button>
+            </h1>
           )}
         </div>
 
@@ -111,7 +107,7 @@ export const Header: React.FC<HeaderProps> = ({
           {onCreateMatrix && (
             <button 
               onClick={onCreateMatrix}
-              className="flex items-center gap-2 px-3 py-2 bg-blue-600 text-white hover:bg-blue-700 rounded-lg transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] hover:shadow-md"
+              className="action primary compact"
               title="Create new matrix"
             >
               <Plus className="w-4 h-4 transition-transform duration-200 group-hover:rotate-90" />
@@ -141,7 +137,7 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={onToggleHelp}
             className={`p-2 rounded-lg transition-all duration-200 hover:scale-[1.05] active:scale-[0.95] ${
               showHelp 
-                ? 'bg-blue-100 text-blue-600 shadow-md' 
+                ? 'bg-gray-100 text-gray-900'
                 : 'text-gray-600 hover:bg-gray-100'
             }`}
             title="Show help (press ?)"

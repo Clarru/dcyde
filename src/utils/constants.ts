@@ -1,4 +1,4 @@
-import type { QuadrantConfigs, QuadrantKey } from '../types';
+import type { QuadrantConfigs, QuadrantKey, TaskStatus } from '../types';
 
 export const QUADRANT_CONFIG: QuadrantConfigs = {
   doFirst: {
@@ -28,3 +28,13 @@ export const QUADRANT_CONFIG: QuadrantConfigs = {
 };
 
 export const quadrants = Object.keys(QUADRANT_CONFIG) as QuadrantKey[];
+
+export const statusLabels: Record<TaskStatus, string> = {
+  backlog: 'Backlog',
+  todo: 'Todo',
+  'in-progress': 'In Progress',
+  'in-review': 'In Review',
+  done: 'Done',
+  blocked: 'Blocked',
+  canceled: 'Canceled',
+};

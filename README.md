@@ -71,9 +71,9 @@ npm run dev
 ### Managing Tasks
 
 - **Add Tasks**: Enter a task in the sidebar, then drag it from Unassigned Tasks to a quadrant
-- **Edit Tasks**: Right-click on any task and select "Edit Task"
+- **Edit Tasks**: Click or right-click a task and select "Edit Task". You can also focus a task and press Enter to open its actions.
 - **Move Tasks**: Drag and drop between quadrants or use the context menu
-- **Cross-Matrix Movement**: Right-click → "Move to Matrix" to move tasks between matrices
+- **Cross-Matrix Movement**: Choose "Move to Matrix" to send a task to an existing or new matrix
 - **Bulk Operations**: Use the three-dots menu in quadrant headers for bulk actions
 
 ### Navigation

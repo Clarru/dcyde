@@ -17,7 +17,6 @@ interface SidebarProps {
   onDragEnd: (e: React.DragEvent<HTMLDivElement>) => void;
   onOpenStatusPanel?: (task: Task) => void;
   onTaskMoved?: (taskTitle: string, targetMatrixName: string) => void;
-  onCreateNewMatrix?: (quadrant: 'unassigned') => void;
   onBulkTasksMoved?: (count: number, targetMatrixName: string) => void;
   onNavigateToAll?: () => void;
 }
@@ -32,7 +31,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onDragEnd,
   onOpenStatusPanel,
   onTaskMoved,
-  onCreateNewMatrix,
   onBulkTasksMoved,
   onNavigateToAll
 }) => {
@@ -77,14 +75,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         className="border-b border-gray-200/60 flex flex-col overflow-hidden bg-white/30 backdrop-blur-sm"
         style={topSectionProps.style}
       >
-        <div className="p-6 pb-2 flex-shrink-0">
-          <div className="mb-4">
-            <h3 className="text-sm font-semibold text-gray-800 mb-2">Unassigned Tasks</h3>
-            <p className="text-xs text-gray-500 leading-relaxed">Drag tasks to the matrix to prioritize them</p>
-          </div>
-        </div>
-        
-        <div className="flex-1 overflow-y-auto px-6 pb-6">
+        <div className="flex-1 overflow-y-auto p-6">
           <UnassignedDropZone
             dragOverTarget={dragOverTarget}
             onDragEnter={onDragEnter}
@@ -95,7 +86,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
             onDragEnd={onDragEnd}
             onOpenStatusPanel={onOpenStatusPanel}
             onTaskMoved={onTaskMoved}
-            onCreateNewMatrix={onCreateNewMatrix}
             onBulkTasksMoved={onBulkTasksMoved}
           />
         </div>

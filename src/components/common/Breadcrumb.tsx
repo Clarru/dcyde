@@ -24,7 +24,7 @@ export const Breadcrumb: React.FC<BreadcrumbProps> = ({ items }) => {
             <button
               onClick={item.onClick}
               className={`
-                flex items-center gap-1 hover:text-blue-600 transition-colors
+                flex items-center gap-1 hover:text-[var(--focus)] transition-colors
                 ${item.isActive 
                   ? 'text-gray-900 font-medium' 
                   : 'text-gray-600 hover:underline'

@@ -3,7 +3,6 @@ import { AnimatePresence } from 'framer-motion';
 import { Trash2 } from 'lucide-react';
 import { QuadrantKey, QuadrantConfig, TaskState, Task } from '../../types';
 import { useTaskStore } from '../../store/useTaskStore';
-import { useMatrixStore } from '../../store/useMatrixStore';
 import { PrioritySymbol } from '../common/Logo';
 import { TaskCard } from '../task/TaskCard';
 import { QuadrantMenu } from './QuadrantMenu';
@@ -28,7 +27,6 @@ interface QuadrantProps {
     position: { x: number; y: number };
   } | null) => void;
   onTaskMoved?: (taskTitle: string, targetMatrixName: string) => void;
-  onCreateNewMatrix?: (quadrant: QuadrantKey) => void;
   onBulkTasksMoved?: (count: number, targetMatrixName: string) => void;
   onOpenStatusPanel?: (task: Task) => void;
 }
@@ -45,7 +43,6 @@ export const Quadrant: React.FC<QuadrantProps> = ({
   onDragEnd,
   onSetInsertionPreview,
   onTaskMoved,
-  onCreateNewMatrix,
   onBulkTasksMoved,
   onOpenStatusPanel
 }) => {
@@ -53,34 +50,7 @@ export const Quadrant: React.FC<QuadrantProps> = ({
   const tasks = useTaskStore(state => state[quadrantKey]);
   const clearCompleted = useTaskStore(state => state.clearCompleted);
   const moveTask = useTaskStore(state => state.moveTask);
-  const { getCurrentMatrix, moveAllTasksToMatrix, getMatrixSummaries } = useMatrixStore();
-
   const completedCount = tasks.filter(t => t.completed).length;
-
-  const handleMoveAllToMatrix = (targetMatrixId: string, targetQuadrant: QuadrantKey) => {
-    const currentMatrix = getCurrentMatrix();
-    if (!currentMatrix) return;
-
-    const movedCount = moveAllTasksToMatrix(currentMatrix.id, quadrantKey, targetMatrixId, targetQuadrant);
-    
-    if (movedCount > 0 && onBulkTasksMoved) {
-      const matrices = getMatrixSummaries();
-      const targetMatrix = matrices.find(m => m.id === targetMatrixId);
-      if (targetMatrix) {
-        onBulkTasksMoved(movedCount, targetMatrix.name);
-      }
-    }
-  };
-
-  const handleCreateNewMatrix = (quadrant: QuadrantKey) => {
-    if (onCreateNewMatrix) {
-      onCreateNewMatrix(quadrant);
-    }
-  };
-
-  const handleClearCompleted = () => {
-    clearCompleted(quadrantKey);
-  };
 
   const handleEnhancedDragOver = (e: React.DragEvent<HTMLDivElement>) => {
     onDragOver(e);
@@ -283,7 +253,6 @@ export const Quadrant: React.FC<QuadrantProps> = ({
 
   const handleEnhancedDrop = (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
-    console.log('🎯 Enhanced Drop on:', quadrantKey);
     
     try {
       // Get the drag data
@@ -296,11 +265,9 @@ export const Quadrant: React.FC<QuadrantProps> = ({
         const taskElements = Array.from(containerRef.current.querySelectorAll('[data-task-id]'));
         if (taskElements.length > 0) {
           insertIndex = calculateInsertIndex(e.clientX, e.clientY, taskElements);
-          console.log('📍 Calculated insert index:', insertIndex);
         }
       }
       
-      console.log('Moving task:', taskId, 'from:', sourceQuadrant, 'to:', quadrantKey, 'at index:', insertIndex);
       
       // Move the task with insertion index 
       moveTask(taskId, sourceQuadrant, quadrantKey, insertIndex);
@@ -359,12 +326,7 @@ export const Quadrant: React.FC<QuadrantProps> = ({
             </span>
           </div>
           
-          <QuadrantMenu
-            quadrantKey={quadrantKey}
-            onMoveAllToMatrix={handleMoveAllToMatrix}
-            onClearCompleted={handleClearCompleted}
-            onCreateNewMatrix={handleCreateNewMatrix}
-          />
+          <QuadrantMenu area={quadrantKey} onBulkTasksMoved={onBulkTasksMoved} />
         </div>
       </div>
 
