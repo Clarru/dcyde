@@ -2,7 +2,7 @@
 
 A modern, intuitive priority matrix application built with React and TypeScript. Organize your tasks using the Eisenhower Matrix (Urgent/Important) methodology with a beautiful, responsive interface.
 
-Try it here: https://dcyde.clarru.com/
+[Open Dcyde](https://dcyde.vercel.app/) · [Read the case study](https://clarru.com/dcyde)
 
 ## ✨ Features
 
@@ -11,7 +11,7 @@ Try it here: https://dcyde.clarru.com/
 - **🔄 Cross-Matrix Movement**: Move tasks between different matrices seamlessly
 - **💾 Local Storage**: All data persists locally in your browser
 - **📱 Responsive Design**: Works beautifully on desktop, tablet, and mobile
-- **🚀 URL Routing**: Each matrix gets its own URL for easy bookmarking and sharing
+- **🚀 URL Routing**: Bookmark a matrix in the browser where you created it
 - **⚡ Real-time Updates**: Instant UI updates with smooth animations
 - **🎨 Modern UI**: Clean, intuitive interface with hover effects and visual feedback
 
@@ -161,6 +161,6 @@ If you have any questions or need help:
 
 ---
 
-Made with ❤️ by [Clarru](https://github.com/Clarru)
+Made with ❤️ by [Clarru](https://clarru.com/)
 
 **⭐ Star this repo if you find it helpful!** 

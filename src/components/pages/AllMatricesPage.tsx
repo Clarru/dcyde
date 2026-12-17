@@ -1,10 +1,26 @@
 import React, { useState } from 'react';
-import { Plus, Grid3X3, ArrowRight } from 'lucide-react';
+import { Plus, Grid3X3, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useMatrixStore } from '../../store/useMatrixStore';
 import { MatrixCard } from '../matrix/MatrixCard';
 import { CreateMatrixModal } from '../matrix/CreateMatrixModal';
 import { ConfirmDialog } from '../common/ConfirmDialog';
 import { Logo } from '../common/Logo';
+
+function PortfolioCredit() {
+  return (
+    <footer className="pb-4 text-center text-sm text-gray-500">
+      <a
+        href="https://clarru.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-1 rounded px-2 py-2 transition-colors hover:text-blue-600 focus-visible:text-blue-600"
+      >
+        Made by <span className="font-medium">Clarru</span>
+        <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+      </a>
+    </footer>
+  );
+}
 
 interface AllMatricesPageProps {
   onNavigateToMatrix: (matrixId: string) => void;
@@ -52,7 +68,7 @@ export const AllMatricesPage: React.FC<AllMatricesPageProps> = ({ onNavigateToMa
   if (matrices.length === 0) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50/30 to-indigo-50/20">
-        <div className="flex flex-col h-screen">
+        <div className="flex flex-col min-h-screen">
           {/* Header */}
           <div className="bg-white/80 backdrop-blur-sm border-b border-gray-200/60 shadow-sm">
             <div className="max-w-7xl mx-auto px-6 py-6">
@@ -122,6 +138,8 @@ export const AllMatricesPage: React.FC<AllMatricesPageProps> = ({ onNavigateToMa
               </div>
             </div>
           </div>
+
+          <PortfolioCredit />
 
           <CreateMatrixModal 
             isOpen={showCreateModal}
@@ -212,6 +230,8 @@ export const AllMatricesPage: React.FC<AllMatricesPageProps> = ({ onNavigateToMa
             </div>
           </div>
         </div>
+
+        <PortfolioCredit />
 
         <CreateMatrixModal 
           isOpen={showCreateModal}
